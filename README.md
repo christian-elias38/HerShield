@@ -1,18 +1,19 @@
 # 🛡️ HerShield
 
-### From Awareness to Action. From Reaction to Prevention.
+### An Interactive, Adaptive GBV Prevention & Digital Empowerment Platform
 
-\<p align="center">   \<strong>An Interactive, Adaptive GBV Prevention & Digital Empowerment Platform\</strong> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/BRUH--ENAT-Hackathon%202026-8C705F?style=for-the-badge" alt="BRUH-ENAT Hackathon 2026"/>
+  <img src="https://img.shields.io/badge/Track-GBV%20Prevention-513F45?style=for-the-badge" alt="GBV Prevention"/>
+  <img src="https://img.shields.io/badge/Platform-Web%20Application-B4B79D?style=for-the-badge" alt="Web Application"/>
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/BRUH--ENAT-Hackathon%202026-8C705F?style=for-the-badge](https://img.shields.io/badge/BRUH--ENAT-Hackathon%202026-8C705F?style=for-the-badge)" alt="BRUH-ENAT Hackathon 2026"/>   \<img src="[https://img.shields.io/badge/Track-GBV%20Prevention-513F45?style=for-the-badge](https://img.shields.io/badge/Track-GBV%20Prevention-513F45?style=for-the-badge)" alt="GBV Prevention"/>   \<img src="[https://img.shields.io/badge/Platform-Web%20Application-B4B79D?style=for-the-badge](https://img.shields.io/badge/Platform-Web%20Application-B4B79D?style=for-the-badge)" alt="Web Application"/> \</p>
-
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/AI-Powered-6B4E71?style=flat-square](https://img.shields.io/badge/AI-Powered-6B4E71?style=flat-square)"/>
-&#x20; \<img src="[https://img.shields.io/badge/Interactive-Learning-7F534B?style=flat-square](https://img.shields.io/badge/Interactive-Learning-7F534B?style=flat-square)"/>
-&#x20; \<img src="[https://img.shields.io/badge/Privacy-First-4F7942?style=flat-square](https://img.shields.io/badge/Privacy-First-4F7942?style=flat-square)"/>
-&#x20; \<img src="[https://img.shields.io/badge/Languages-English%20%7C%20Amharic%20%7C%20Afaan%20Oromo-866255?style=flat-square](https://img.shields.io/badge/Languages-English%20%7C%20Amharic%20%7C%20Afaan%20Oromo-866255?style=flat-square)"/>
-\</p>
-
+<p align="center">
+  <img src="https://img.shields.io/badge/AI-Powered-6B4E71?style=flat-square" alt="AI Powered"/>
+  <img src="https://img.shields.io/badge/Interactive-Learning-7F534B?style=flat-square" alt="Interactive Learning"/>
+  <img src="https://img.shields.io/badge/Privacy-First-4F7942?style=flat-square" alt="Privacy First"/>
+  <img src="https://img.shields.io/badge/Languages-English%20%7C%20Amharic%20%7C%20Afaan%20Oromo-866255?style=flat-square" alt="Multilingual"/>
+</p>
 ---
 
 ## 🌍 About HerShield
