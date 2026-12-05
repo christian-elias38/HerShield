@@ -35,19 +35,19 @@ export default function MissionsPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sage-deep">
-              MISSIONS
+              {t.pages.missionsEyebrow}
             </p>
             <h1 className="mt-2 font-serif text-4xl leading-tight text-plum-deep sm:text-5xl">
-              Take on Missions. <span className="text-plum">Make an Impact.</span>
+              {t.pages.missionsTitlePre} <span className="text-plum">{t.pages.missionsTitleAccent}</span>
             </h1>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-[#5e4a56]">
-              Complete interactive scenarios to practice challenging online harassment, respecting digital consent, and supporting friends safely.
+              {t.pages.missionsSubtitle}
             </p>
             <a
               href="#featured-missions"
               className="mt-6 inline-block rounded-full bg-plum px-6 py-2.5 text-sm font-semibold text-cream shadow-sm hover:bg-plum-soft"
             >
-              Browse Missions →
+              {t.pages.browseMissions} →
             </a>
           </div>
           <div className="lg:col-span-5">
@@ -64,9 +64,9 @@ export default function MissionsPage() {
 
       <main id="featured-missions" className="mx-auto w-full max-w-7xl flex-1 px-4 py-10 sm:px-6">
         <div className="flex items-center justify-between">
-          <h2 className="font-serif text-2xl text-plum-deep">Featured Missions</h2>
+          <h2 className="font-serif text-2xl text-plum-deep">{t.pages.featuredMissions}</h2>
           <Link href="/game" className="text-xs font-semibold text-plum underline">
-            Play inside 3D {t.nav.game} →
+            {t.nav.game} →
           </Link>
         </div>
 

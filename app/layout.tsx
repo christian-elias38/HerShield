@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Fraunces, Inter, Noto_Sans_Ethiopic } from "next/font/google";
 import QuickExit from "@/components/QuickExit";
 import { LanguageProvider } from "@/lib/i18n";
+import { ThemeProvider } from "@/lib/theme";
 
 const serif = Fraunces({ subsets: ["latin"], variable: "--font-serif" });
 const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
@@ -18,10 +19,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={`${serif.variable} ${sans.variable} ${ethiopic.variable}`}>
       <body>
-        <LanguageProvider>
-          <QuickExit />
-          {children}
-        </LanguageProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <QuickExit />
+            {children}
+          </LanguageProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

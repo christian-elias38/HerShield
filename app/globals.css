@@ -3,20 +3,89 @@
 @tailwind utilities;
 
 body {
-  @apply bg-[#faf6f2] text-plum-deep font-sans antialiased;
+  @apply bg-[#f8f3ec] text-plum-deep font-sans antialiased transition-colors duration-200;
 }
 
-.dashboard-canvas {
-  background-color: #faf6f2;
-  background-image:
-    radial-gradient(circle at 82% 8%, rgba(240, 169, 138, 0.34) 0%, rgba(248, 241, 231, 0.12) 42%, transparent 70%),
-    radial-gradient(circle at 15% 85%, rgba(223, 232, 220, 0.25) 0%, transparent 50%);
+.dark body {
+  background-color: #160b14;
+  color: #f5ede4;
 }
 
-.dotted-backdrop {
-  background-color: #f8fafc;
-  background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
-  background-size: 18px 18px;
+/* Cohesive global dark-mode surface & typography adaptation across all pages */
+.dark .bg-\[\#f8f3ec\],
+.dark .bg-\[\#faf6f2\],
+.dark .bg-cream {
+  background-color: #160b14 !important;
+}
+
+.dark .bg-white,
+.dark .bg-white\/90,
+.dark .bg-white\/95,
+.dark .bg-white\/80,
+.dark .bg-white\/60 {
+  background-color: #231220 !important;
+}
+
+.dark .bg-cream-deep,
+.dark .bg-cream\/60,
+.dark .bg-cream\/40,
+.dark .bg-cream\/30 {
+  background-color: #2d1829 !important;
+}
+
+.dark .bg-sage-soft,
+.dark .bg-sage-soft\/50 {
+  background-color: #1d2c25 !important;
+}
+
+.dark .text-plum-deep,
+.dark .text-\[\#4f434a\],
+.dark .text-\[\#5e4a56\] {
+  color: #f4ebe2 !important;
+}
+
+.dark .text-plum-soft,
+.dark .text-\[\#7c6674\],
+.dark .text-\[\#5e6b5b\] {
+  color: #cbb8c4 !important;
+}
+
+.dark .text-plum {
+  color: #f0a98a !important;
+}
+
+.dark .text-sage-deep {
+  color: #9ec49b !important;
+}
+
+.dark .border-\[\#e8dfd5\],
+.dark .border-\[\#e8dfd5\]\/80,
+.dark .border-\[\#e6dcd2\],
+.dark .border-\[\#e9dfd5\],
+.dark .border-\[\#efe6dd\],
+.dark .border-\[\#e5dad0\],
+.dark .border-\[\#d6c9bd\],
+.dark .border-\[\#d4c8bc\],
+.dark .border-\[\#dfd4c8\],
+.dark .border-\[\#cbbcb0\] {
+  border-color: #3d2438 !important;
+}
+
+.dark input,
+.dark select,
+.dark textarea {
+  background-color: #1b0e19;
+  color: #f5ede4;
+  border-color: #4a2d44;
+}
+
+/* Soften editorial gradient bands in dark mode */
+.dark section.bg-gradient-to-br {
+  background-image: linear-gradient(to bottom right, #1e2a24, #21121e, #160b14) !important;
+}
+
+.dark header.bg-\[\#f8f3ec\]\/90 {
+  background-color: rgba(22, 11, 20, 0.92) !important;
 }
 
 :focus-visible {

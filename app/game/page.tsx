@@ -19,26 +19,26 @@ export default function GamePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sage-deep">
-              PLAY &amp; LEARN
+              {t.pages.cityEyebrow}
             </p>
             <h1 className="mt-2 font-serif text-4xl leading-tight text-plum-deep sm:text-5xl">
-              Explore <span className="text-plum">{t.nav.game}</span>
+              {t.pages.cityTitlePre} <span className="text-plum">{t.nav.game}</span>
             </h1>
             <p className="mt-3 text-base leading-relaxed text-[#5e4a56]">
-              Step into an interactive world where you learn, make safe choices, and help create a safer community.
+              {t.pages.citySubtitle}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <a
                 href="#city-viewport"
                 className="rounded-full bg-plum px-6 py-2.5 text-sm font-semibold text-cream shadow-sm hover:bg-plum-soft"
               >
-                Enter the City →
+                {t.pages.enterCity} →
               </a>
               <Link
                 href="/game/missions"
                 className="rounded-full border border-[#d4c8bc] bg-white px-5 py-2.5 text-sm font-semibold text-plum-deep hover:bg-cream"
               >
-                City Missions
+                {t.nav.cityMissions}
               </Link>
             </div>
           </div>

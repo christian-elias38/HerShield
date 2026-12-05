@@ -1,20 +1,23 @@
 "use client";
 
 import Link from "next/link";
+import { Moon, Sun } from "lucide-react";
 import AppShell from "@/components/AppShell";
 import { useI18n } from "@/lib/i18n";
 import { LANGUAGE_LABELS, Lang } from "@/lib/translations";
+import { useTheme } from "@/lib/theme";
 
 export default function SettingsPage() {
   const { lang, setLang, t } = useI18n();
+  const { theme, setTheme } = useTheme();
 
   return (
     <AppShell
       title={t.nav.settings}
-      subtitle="Configure language, privacy controls, and quick-exit safety preferences."
+      subtitle="Configure language, appearance, privacy controls, and quick-exit safety preferences."
       breadcrumb={t.nav.settings}
     >
-      <div className="grid gap-6 md:grid-cols-2">
+      <div className="grid gap-6 md:grid-cols-3">
         <section className="rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm">
           <h2 className="font-serif text-xl text-plum-deep">{t.auth.languagePref}</h2>
           <p className="mt-1 text-xs text-plum-soft">
@@ -35,6 +38,39 @@ export default function SettingsPage() {
                 {LANGUAGE_LABELS[code].native}
               </button>
             ))}
+          </div>
+        </section>
+
+        <section className="rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm">
+          <h2 className="font-serif text-xl text-plum-deep">{t.theme.appearance}</h2>
+          <p className="mt-1 text-xs text-plum-soft">
+            Switch between warm cream light mode and deep plum dark mode across every page.
+          </p>
+          <div className="mt-4 flex gap-2">
+            <button
+              type="button"
+              onClick={() => setTheme("light")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                theme === "light"
+                  ? "bg-plum text-cream"
+                  : "border border-[#d6c9bd] bg-cream/40 text-plum-deep hover:border-plum"
+              }`}
+            >
+              <Sun className="h-3.5 w-3.5" />
+              <span>{t.theme.light}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setTheme("dark")}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition ${
+                theme === "dark"
+                  ? "bg-plum text-cream"
+                  : "border border-[#d6c9bd] bg-cream/40 text-plum-deep hover:border-plum"
+              }`}
+            >
+              <Moon className="h-3.5 w-3.5" />
+              <span>{t.theme.dark}</span>
+            </button>
           </div>
         </section>
 

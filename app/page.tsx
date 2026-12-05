@@ -41,14 +41,14 @@ export default function LandingPage() {
           {/* Left Copy & 4 Action Buttons */}
           <div className="lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#5e6b5b]">
-              FROM AWARENESS TO ACTION
+              {t.landing.eyebrow}
             </p>
             <h1 className="mt-3 font-serif text-4xl font-semibold leading-[1.12] text-plum-deep sm:text-5xl lg:text-[3.4rem]">
-              Play the Change.
+              {t.landing.heroTitleLine1}
               <br />
-              Stop the <span className="text-plum">Harm.</span>
+              {t.landing.heroTitleLine2Pre} <span className="text-plum">{t.landing.heroTitleLine2Accent}</span>
               <br />
-              Protect <span className="text-plum">Each Other.</span>
+              {t.landing.heroTitleLine3Pre} <span className="text-plum">{t.landing.heroTitleLine3Accent}</span>
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#4f434a] sm:text-lg">
               {t.landing.heroSubtitle}
@@ -105,16 +105,16 @@ export default function LandingPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <h2 className="font-serif text-3xl text-plum-deep">
-              About <span className="text-plum">HerShield</span>
+              {t.landing.aboutTitlePre} <span className="text-plum">{t.brand}</span>
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-[#5e4a56]">
-              A safe, supportive, and interactive platform to learn, prevent, and stand against GBV — online and in real life.
+              {t.landing.aboutBody}
             </p>
             <Link
               href="/prevention-cycle"
               className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-plum px-4 py-2 text-xs font-semibold text-cream hover:bg-plum-soft"
             >
-              <span>Learn More</span>
+              <span>{t.landing.learnMore}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
@@ -147,7 +147,7 @@ export default function LandingPage() {
 
           <div className="rounded-3xl border border-[#d8e2d3] bg-gradient-to-br from-[#e7ede3] to-[#f4f7f1] p-6 text-center shadow-sm lg:col-span-3">
             <p className="font-serif text-lg italic leading-relaxed text-plum-deep">
-              &ldquo;Together, we can build a safer, kinder and more respectful community.&rdquo;
+              &ldquo;{t.landing.quote}&rdquo;
             </p>
           </div>
         </div>
@@ -158,19 +158,19 @@ export default function LandingPage() {
         <div className="grid items-center gap-6 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#7c6674]">
-              EXPLORE LEARNING PATHS
+              {t.landing.pathsEyebrow}
             </p>
             <h2 className="mt-1.5 font-serif text-3xl text-plum-deep">
-              Your Learning <span className="text-plum">Journey</span>
+              {t.landing.pathsTitlePre} <span className="text-plum">{t.landing.pathsTitleAccent}</span>
             </h2>
             <p className="mt-2 text-sm text-[#5e4a56]">
-              Choose how you want to learn and make a difference.
+              {t.landing.pathsSubtitle}
             </p>
             <Link
               href="/missions"
               className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#d4c8bc] bg-white px-4 py-2 text-xs font-semibold text-plum-deep hover:bg-cream"
             >
-              <span>Explore All Paths</span>
+              <span>{t.landing.explorePaths}</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>

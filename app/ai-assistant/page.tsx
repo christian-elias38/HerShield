@@ -104,10 +104,10 @@ export default function AiAssistantPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-8 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sage-deep">
-              AI ASSISTANT
+              {t.pages.aiEyebrow}
             </p>
             <h1 className="mt-2 font-serif text-4xl leading-tight text-plum-deep sm:text-5xl">
-              Your Safe Space to <span className="text-plum">Ask, Learn &amp; Talk</span>
+              {t.pages.aiTitlePre} <span className="text-plum">{t.pages.aiTitleAccent}</span>
             </h1>
             <p className="mt-3 max-w-xl text-base leading-relaxed text-[#5e4a56]">
               {t.ai.subtitle}
@@ -117,7 +117,7 @@ export default function AiAssistantPage() {
               onClick={() => inputRef.current?.focus()}
               className="mt-6 rounded-full bg-plum px-6 py-2.5 text-sm font-semibold text-cream shadow-sm hover:bg-plum-soft"
             >
-              Chat with HerShield AI →
+              {t.pages.chatWithAi} →
             </button>
           </div>
 
@@ -129,7 +129,7 @@ export default function AiAssistantPage() {
                 className="h-64 w-full object-cover sm:h-72"
               />
               <div className="absolute right-4 top-4 rounded-2xl border border-[#e6dcd2] bg-white/95 px-4 py-2.5 text-xs font-semibold text-plum-deep shadow-md">
-                How can I help you today?
+                {t.pages.howCanIHelp}
               </div>
             </div>
           </div>

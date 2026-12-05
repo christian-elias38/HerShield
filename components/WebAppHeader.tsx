@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { ChevronDown, Globe, Menu, ShieldAlert, X, User, LogOut } from "lucide-react";
+import { ChevronDown, Globe, Menu, ShieldAlert, X, User, LogOut, Moon, Sun } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { LANGUAGE_LABELS, Lang } from "@/lib/translations";
+import { useTheme } from "@/lib/theme";
 
 interface HeaderUser {
   id: string;
@@ -18,6 +19,7 @@ export default function WebAppHeader() {
   const pathname = usePathname();
   const router = useRouter();
   const { lang, setLang, t } = useI18n();
+  const { theme, toggleTheme } = useTheme();
   const [user, setUser] = useState<HeaderUser | null>(null);
   const [openMenu, setOpenMenu] = useState<"learn" | "play" | "resources" | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -69,7 +71,7 @@ export default function WebAppHeader() {
                 : "text-plum-deep hover:bg-white/80"
             }`}
           >
-            Home
+            {t.nav.home}
           </Link>
 
           {/* Learn Dropdown */}
@@ -87,7 +89,7 @@ export default function WebAppHeader() {
                   : "text-plum-deep hover:bg-white/80"
               }`}
             >
-              <span>Learn</span>
+              <span>{t.nav.learn}</span>
               <ChevronDown className="h-3.5 w-3.5 opacity-75" />
             </button>
             {openMenu === "learn" && (
@@ -125,20 +127,20 @@ export default function WebAppHeader() {
                   : "text-plum-deep hover:bg-white/80"
               }`}
             >
-              <span>Missions</span>
+              <span>{t.nav.missions}</span>
               <ChevronDown className="h-3.5 w-3.5 opacity-75" />
             </button>
             {openMenu === "play" && (
               <div className="absolute left-0 top-full w-56 pt-1.5">
                 <div className="rounded-2xl border border-[#e6dcd2] bg-white p-2 shadow-xl">
                   <Link href="/missions" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm text-plum-deep hover:bg-cream">
-                    All Missions
+                    {t.nav.allMissions}
                   </Link>
                   <Link href="/game" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm text-plum-deep hover:bg-cream">
                     {t.nav.game} (3D)
                   </Link>
                   <Link href="/game/missions" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm text-plum-deep hover:bg-cream">
-                    City Missions
+                    {t.nav.cityMissions}
                   </Link>
                 </div>
               </div>
@@ -167,13 +169,13 @@ export default function WebAppHeader() {
               <div className="absolute left-0 top-full w-56 pt-1.5">
                 <div className="rounded-2xl border border-[#e6dcd2] bg-white p-2 shadow-xl">
                   <Link href="/resources" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm text-plum-deep hover:bg-cream">
-                    Support &amp; Guides
+                    {t.nav.supportGuides}
                   </Link>
                   <Link href="/analytics" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm text-plum-deep hover:bg-cream">
                     {t.nav.analytics}
                   </Link>
                   <Link href="/dashboard" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm text-plum-deep hover:bg-cream">
-                    Learning Progress
+                    {t.nav.progress}
                   </Link>
                 </div>
               </div>
@@ -188,7 +190,7 @@ export default function WebAppHeader() {
                 : "text-plum-deep hover:bg-white/80"
             }`}
           >
-            Progress
+            {t.nav.progress}
           </Link>
         </nav>
 
@@ -219,6 +221,17 @@ export default function WebAppHeader() {
               ))}
             </select>
           </label>
+
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={t.theme.toggleLabel}
+            title={t.theme.toggleLabel}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#dfd4c8] bg-white/80 px-2.5 py-1.5 text-xs font-medium text-plum-deep hover:bg-white"
+          >
+            {theme === "dark" ? <Sun className="h-3.5 w-3.5 text-peach" /> : <Moon className="h-3.5 w-3.5 text-plum" />}
+            <span className="hidden xl:inline">{theme === "dark" ? t.theme.light : t.theme.dark}</span>
+          </button>
 
           <button
             type="button"
