@@ -1,4 +1,6 @@
 {
   "/page": "app/page.js",
-  "/missions/[id]/page": "app/missions/[id]/page.js"
+  "/prevention-cycle/page": "app/prevention-cycle/page.js",
+  "/api/auth/me/route": "app/api/auth/me/route.js",
+  "/api/analytics/route": "app/api/analytics/route.js"
 }

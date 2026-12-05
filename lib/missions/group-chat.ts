@@ -96,12 +96,12 @@ export const groupChat: Mission = {
     },
   ],
   nextMissionByWeakSkill: {
-    digital: { id: "fake-account", title: "The Fake Account" },
-    consent: { id: "the-threat", title: "The Threat" },
-    accountability: { id: "peer-pressure", title: "The Peer Pressure Challenge" },
-    nonEscalation: { id: "peer-pressure", title: "The Peer Pressure Challenge" },
-    empathy: { id: "supportive-ally", title: "The Supportive Ally" },
-    safeSupport: { id: "supportive-ally", title: "The Supportive Ally" },
+    digital: { id: "control-challenge", title: "The Control Challenge" },
+    consent: { id: "control-challenge", title: "The Control Challenge" },
+    accountability: { id: "be-the-ally", title: "Be the Ally" },
+    nonEscalation: { id: "be-the-ally", title: "Be the Ally" },
+    empathy: { id: "be-the-ally", title: "Be the Ally" },
+    safeSupport: { id: "be-the-ally", title: "Be the Ally" },
   },
 };
 

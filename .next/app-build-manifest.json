@@ -11,10 +11,10 @@
       "static/css/app/layout.css",
       "static/chunks/app/layout.js"
     ],
-    "/missions/[id]/page": [
+    "/prevention-cycle/page": [
       "static/chunks/webpack.js",
       "static/chunks/main-app.js",
-      "static/chunks/app/missions/[id]/page.js"
+      "static/chunks/app/prevention-cycle/page.js"
     ]
   }
 }

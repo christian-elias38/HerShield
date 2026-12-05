@@ -1,9 +1,9 @@
 import Link from "next/link";
-import { missions } from "@/lib/missions/group-chat";
+import { allMissionsMap } from "@/lib/missions/all-missions";
 import MissionPlayer from "@/components/MissionPlayer";
 
 export default function MissionPage({ params }: { params: { id: string } }) {
-  const mission = missions[params.id];
+  const mission = allMissionsMap[params.id];
   if (!mission)
     return (
       <main className="mx-auto max-w-xl px-5 pt-28 text-center">

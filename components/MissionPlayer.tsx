@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Mission, Attempt } from "@/lib/engine/types";
 import { buildDebrief, findChoice, saveProgress } from "@/lib/engine/consequence";
+import WebAppHeader from "@/components/WebAppHeader";
+import WebAppFooter from "@/components/WebAppFooter";
 
 const tone = {
   best: { label: "Safe and supportive", cls: "bg-sage-soft border-sage-deep" },
@@ -35,13 +37,30 @@ export default function MissionPlayer({ mission }: { mission: Mission }) {
     if (nodeIdx + 1 < mission.nodes.length) return setNodeIdx(nodeIdx + 1);
     const d = buildDebrief(mission, f, attempts);
     saveProgress(mission.id, d.points, d.skills);
+    const totalEarned = d.skills.reduce((sum, s) => sum + s.earned, 0);
+    const totalPossible = d.skills.reduce((sum, s) => sum + s.possible, 0);
+    const accuracy = totalPossible > 0 ? Math.round((totalEarned / totalPossible) * 100) : 100;
+    fetch("/api/progress", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        type: "mission",
+        missionId: mission.id,
+        points: d.points,
+        accuracy,
+        choices: f,
+        skills: d.skills,
+      }),
+    }).catch(() => {});
     setPhase("debrief");
   };
   const restart = () => { setPhase("intro"); setNodeIdx(0); setPicked(null); setFinal({}); setAttempts([]); };
 
   return (
-    <main className="mx-auto max-w-3xl px-5 pb-24 pt-20">
-      <Link href="/" className="text-sm text-plum-soft underline">Back to HerShield</Link>
+    <div className="flex min-h-screen flex-col bg-[#f8f3ec] text-plum-deep">
+      <WebAppHeader />
+      <main className="mx-auto w-full max-w-3xl flex-1 px-5 pb-16 pt-10">
+      <Link href="/missions" className="text-sm text-plum-soft underline">← Back to Missions</Link>
       <h1 className="mt-4 font-serif text-4xl text-plum">{mission.title}</h1>
       <p className="mt-1 text-sage-deep">{mission.location}</p>
 
@@ -133,7 +152,14 @@ export default function MissionPlayer({ mission }: { mission: Mission }) {
             {debrief.needsPractice.length === 0 ? <p className="mt-2">You showed strong habits across every skill. Try the next mission to build on them.</p> : (
               <ul className="mt-2 list-disc pl-5">{debrief.needsPractice.map((s) => <li key={s.skill}>{s.label}</li>)}</ul>
             )}
-            {debrief.next && <p className="mt-4"><strong>Recommended next:</strong> {debrief.next.title} (coming in the next build)</p>}
+            {debrief.next && (
+              <p className="mt-4">
+                <strong>Recommended next:</strong>{" "}
+                <Link href={`/missions/${debrief.next.id}`} className="underline text-plum hover:text-plum-soft">
+                  {debrief.next.title}
+                </Link>
+              </p>
+            )}
           </div>
           <div className="flex gap-3">
             <button onClick={restart} className="rounded-full border-2 border-plum px-5 py-2 text-plum hover:bg-plum hover:text-cream">Replay mission</button>
@@ -143,5 +169,7 @@ export default function MissionPlayer({ mission }: { mission: Mission }) {
         </section>
       )}
     </main>
+    <WebAppFooter />
+    </div>
   );
 }
