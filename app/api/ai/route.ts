@@ -16,6 +16,9 @@ Rules:
 const FALLBACK =
   "Here is a safe way to think about it: (1) Do not share or forward harmful content. (2) Ask the affected person what help they want instead of deciding for them. (3) Avoid public arguments that could escalate. (4) Use a trusted reporting channel such as a teacher, counselor or platform report tool. This is educational guidance, not emergency or professional support. If someone may be in danger, contact local emergency services or a trusted adult.";
 
+  const gw = await askGateway(question.trim(), ctx);
+if (gw) return NextResponse.json({ reply: gw, mode: "gateway" });
+
 async function askGemini(question: string, context: string): Promise<string | null> {
   const key = process.env.GEMINI_API_KEY;
   if (!key) return null;
