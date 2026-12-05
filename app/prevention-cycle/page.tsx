@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
+import ScrollReveal from "@/components/ScrollReveal";
 import { useI18n } from "@/lib/i18n";
 
 const STAGES = [
@@ -98,11 +99,29 @@ export default function PreventionCyclePage() {
   return (
     <AppShell
       title={t.nav.preventionCycle}
-      subtitle="An interactive 4-stage framework connected to lessons, mini-scenarios, and your persisted learning progress."
+      subtitle={t.pages.cycleSubtitle}
       breadcrumb={t.nav.preventionCycle}
     >
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {STAGES.map((s) => {
+      <ScrollReveal variant="up" className="mb-6">
+        <div className="grid items-center gap-6 overflow-hidden rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm md:grid-cols-12">
+          <div className="md:col-span-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-sage-deep">{t.nav.preventionCycle}</p>
+            <h2 className="mt-1 font-serif text-2xl text-plum-deep">{t.landing.quote}</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#5e4a56]">{t.pages.cycleSubtitle}</p>
+          </div>
+          <div className="md:col-span-4">
+            <img
+              src="/images/community-hands.jpg"
+              alt="Community protection hands"
+              className="h-44 w-full rounded-2xl object-cover"
+            />
+          </div>
+        </div>
+      </ScrollReveal>
+
+      <ScrollReveal variant="up">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {STAGES.map((s) => {
           const isDone = completed.includes(s.id);
           const isActive = s.id === activeId;
           return (
@@ -131,9 +150,11 @@ export default function PreventionCyclePage() {
             </button>
           );
         })}
-      </div>
+        </div>
+      </ScrollReveal>
 
-      <section className="mt-6 rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm">
+      <ScrollReveal variant="up" delay={100}>
+        <section className="mt-6 rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm">
         <p className="text-xs font-semibold uppercase tracking-wider text-sage-deep">Stage {stage.num}</p>
         <h2 className="mt-1 font-serif text-2xl text-plum-deep">{stage.title}</h2>
         <p className="mt-3 text-sm leading-relaxed text-[#5e4a56]">{stage.lesson}</p>
@@ -162,7 +183,8 @@ export default function PreventionCyclePage() {
             {stage.missionLabel} →
           </Link>
         </div>
-      </section>
+        </section>
+      </ScrollReveal>
     </AppShell>
   );
 }

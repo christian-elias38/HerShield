@@ -1,6 +1,7 @@
 "use client";
 
 import AppShell from "@/components/AppShell";
+import ScrollReveal from "@/components/ScrollReveal";
 import { useI18n } from "@/lib/i18n";
 
 export default function ResourcesPage() {
@@ -30,16 +31,37 @@ export default function ResourcesPage() {
   return (
     <AppShell
       title={t.nav.resources}
-      subtitle="Multilingual GBV awareness, digital rights education, and support directory."
+      subtitle={t.pages.resourcesSubtitle}
       breadcrumb={t.nav.resources}
     >
       <div className="space-y-6">
+        <ScrollReveal variant="up">
+          <div className="grid items-center gap-6 overflow-hidden rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm md:grid-cols-12">
+            <div className="md:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-wider text-sage-deep">Support &amp; Awareness Hub</p>
+              <h2 className="mt-1 font-serif text-2xl text-plum-deep">Equal Dignity, Safe Digital Spaces</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#5e4a56]">
+                Explore multilingual guides on technology-facilitated GBV, digital rights, and verified support pathways.
+              </p>
+            </div>
+            <div className="md:col-span-5">
+              <img
+                src="/images/gender-hands.jpg"
+                alt="Two hands showing Gender Equality"
+                className="h-48 w-full rounded-2xl object-cover"
+              />
+            </div>
+          </div>
+        </ScrollReveal>
+
         <div className="grid gap-4 md:grid-cols-2">
-          {guides.map((g) => (
-            <section key={g.title} className="rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm">
-              <h2 className="font-serif text-xl text-plum-deep">{g.title}</h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#5e4a56]">{g.body}</p>
-            </section>
+          {guides.map((g, idx) => (
+            <ScrollReveal key={g.title} variant="up" delay={idx * 90}>
+              <section className="h-full rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm">
+                <h2 className="font-serif text-xl text-plum-deep">{g.title}</h2>
+                <p className="mt-2 text-sm leading-relaxed text-[#5e4a56]">{g.body}</p>
+              </section>
+            </ScrollReveal>
           ))}
         </div>
 

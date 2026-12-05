@@ -31,7 +31,7 @@ export default function AnalyticsPage() {
   return (
     <AppShell
       title={t.nav.analytics}
-      subtitle="All metrics below are computed directly from persisted mission completions, scenario scores, and learning events in SQLite."
+      subtitle={t.pages.analyticsSubtitle}
       breadcrumb={t.nav.analytics}
     >
       <div className="mb-5 flex flex-wrap items-center justify-between gap-3">

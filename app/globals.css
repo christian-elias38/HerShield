@@ -2,6 +2,10 @@
 @tailwind components;
 @tailwind utilities;
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   @apply bg-[#f8f3ec] text-plum-deep font-sans antialiased transition-colors duration-200;
 }
@@ -91,6 +95,35 @@ body {
 :focus-visible {
   outline: 3px solid #4f6b4e;
   outline-offset: 2px;
+}
+
+@keyframes heroReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.hero-line-1 {
+  animation: heroReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-line-2 {
+  animation: heroReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.hero-line-3 {
+  animation: heroReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.36s both;
+}
+
+.hero-sub-reveal {
+  animation: heroReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import WebAppHeader from "@/components/WebAppHeader";
 import WebAppFooter from "@/components/WebAppFooter";
+import ScrollReveal from "@/components/ScrollReveal";
 import { allMissionsList } from "@/lib/missions/all-missions";
 import { useI18n } from "@/lib/i18n";
 
@@ -74,10 +75,10 @@ export default function MissionsPage() {
           {allMissionsList.map((m, idx) => {
             const done = completedIds.includes(m.id);
             return (
-              <div
-                key={m.id}
-                className="flex flex-col justify-between rounded-3xl border border-[#e6dcd2] bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
-              >
+              <ScrollReveal key={m.id} variant="up" delay={idx * 90}>
+                <div
+                  className="flex h-full flex-col justify-between rounded-3xl border border-[#e6dcd2] bg-white p-6 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
+                >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="rounded-full bg-[#f8f3ec] px-3 py-1 text-xs font-semibold text-plum">
@@ -101,7 +102,8 @@ export default function MissionsPage() {
                   <span>{done ? "Replay Mission" : t.common.playNow}</span>
                   <span>→</span>
                 </Link>
-              </div>
+                </div>
+              </ScrollReveal>
             );
           })}
         </div>

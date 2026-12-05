@@ -7,6 +7,7 @@ import { ChevronDown, Globe, Menu, ShieldAlert, X, User, LogOut, Moon, Sun } fro
 import { useI18n } from "@/lib/i18n";
 import { LANGUAGE_LABELS, Lang } from "@/lib/translations";
 import { useTheme } from "@/lib/theme";
+import ScrollProgressBar from "@/components/ScrollProgressBar";
 
 interface HeaderUser {
   id: string;
@@ -47,7 +48,9 @@ export default function WebAppHeader() {
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#e8dfd5]/80 bg-[#f8f3ec]/90 backdrop-blur-md">
+    <>
+      <ScrollProgressBar />
+      <header className="sticky top-0 z-40 border-b border-[#e8dfd5]/80 bg-[#f8f3ec]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         {/* Left: Shield Emblem + Serif Brand */}
         <Link href="/" className="flex items-center gap-2.5">
@@ -327,5 +330,6 @@ export default function WebAppHeader() {
         </div>
       )}
     </header>
+    </>
   );
 }

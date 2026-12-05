@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import AppShell from "@/components/AppShell";
+import ScrollReveal from "@/components/ScrollReveal";
 import { useI18n } from "@/lib/i18n";
 
 const ALLY_SCENARIOS = [
@@ -77,14 +78,34 @@ export default function AllyModePage() {
   return (
     <AppShell
       title={t.nav.allyMode}
-      subtitle="Practice how friends, classmates, and bystanders can interrupt harm safely without taking control."
+      subtitle={t.pages.allySubtitle}
       breadcrumb={t.nav.allyMode}
     >
-      <div className="space-y-5">
-        {ALLY_SCENARIOS.map((sc) => {
+      <div className="space-y-6">
+        <ScrollReveal variant="up">
+          <div className="grid items-center gap-6 overflow-hidden rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm md:grid-cols-12">
+            <div className="md:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-wider text-sage-deep">Gender Equality &amp; Allyship</p>
+              <h2 className="mt-1 font-serif text-2xl text-plum-deep">Stand With Others Without Taking Control</h2>
+              <p className="mt-2 text-sm leading-relaxed text-[#5e4a56]">
+                Practice recognizing victim-blaming, interrupting harmful peer pressure calmly, and supporting friends on their own terms.
+              </p>
+            </div>
+            <div className="md:col-span-5">
+              <img
+                src="/images/gender-equality-art.jpg"
+                alt="Gender equality solidarity illustration"
+                className="h-52 w-full rounded-2xl object-contain bg-white"
+              />
+            </div>
+          </div>
+        </ScrollReveal>
+
+        {ALLY_SCENARIOS.map((sc, idx) => {
           const res = responses[sc.id];
           return (
-            <section key={sc.id} className="rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm">
+            <ScrollReveal key={sc.id} variant="up" delay={idx * 80}>
+              <section className="rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm">
               <h2 className="font-serif text-2xl text-plum-deep">{sc.title}</h2>
               <p className="mt-2 rounded-2xl bg-cream p-4 text-sm text-plum-deep">{sc.situation}</p>
               <div className="mt-4 space-y-2.5">
@@ -108,7 +129,8 @@ export default function AllyModePage() {
                   {res.feedback}
                 </div>
               )}
-            </section>
+              </section>
+            </ScrollReveal>
           );
         })}
 

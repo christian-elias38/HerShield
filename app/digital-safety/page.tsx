@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import AppShell from "@/components/AppShell";
+import ScrollReveal from "@/components/ScrollReveal";
 import { useI18n } from "@/lib/i18n";
 
 const CHECKUP_QUESTIONS = [
@@ -77,9 +78,28 @@ export default function DigitalSafetyPage() {
   return (
     <AppShell
       title={t.nav.digitalSafety}
-      subtitle="Answer 7 practical questions to review your digital privacy habits and receive tailored recommendations. HerShield does not scan or access your device."
+      subtitle={t.pages.safetySubtitle}
       breadcrumb={t.nav.digitalSafety}
     >
+      <ScrollReveal variant="up" className="mb-6">
+        <div className="grid items-center gap-6 overflow-hidden rounded-3xl border border-[#e9dfd5] bg-white p-6 shadow-sm md:grid-cols-12">
+          <div className="md:col-span-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-sage-deep">{t.nav.digitalSafety}</p>
+            <h2 className="mt-1 font-serif text-2xl text-plum-deep">Stop Online Violence &amp; Protect Your Accounts</h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#5e4a56]">
+              {t.pages.safetySubtitle}
+            </p>
+          </div>
+          <div className="md:col-span-4">
+            <img
+              src="/images/stop-violence.jpg"
+              alt="Stop the Violence, Protect Women"
+              className="h-44 w-full rounded-2xl object-cover"
+            />
+          </div>
+        </div>
+      </ScrollReveal>
+
       <form onSubmit={handleSubmit} className="space-y-4">
         {CHECKUP_QUESTIONS.map((q, idx) => (
           <div key={q.id} className="rounded-3xl border border-[#e9dfd5] bg-white p-5 shadow-sm">
