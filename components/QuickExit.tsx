@@ -1,14 +1,19 @@
 "use client";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 export default function QuickExit() {
   const [showInfo, setShowInfo] = useState(false);
+  const pathname = usePathname();
   const exit = () => window.location.replace("https://www.google.com/search?q=weather");
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") exit(); };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
+
+  if (pathname === "/") return null;
+
   return (
     <div className="fixed right-4 top-4 z-50 flex flex-col items-end gap-2">
       <div className="flex gap-2">
