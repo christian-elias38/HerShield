@@ -1,0 +1,32 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-[#faf6f2] text-plum-deep font-sans antialiased;
+}
+
+.dashboard-canvas {
+  background-color: #faf6f2;
+  background-image:
+    radial-gradient(circle at 82% 8%, rgba(240, 169, 138, 0.34) 0%, rgba(248, 241, 231, 0.12) 42%, transparent 70%),
+    radial-gradient(circle at 15% 85%, rgba(223, 232, 220, 0.25) 0%, transparent 50%);
+}
+
+.dotted-backdrop {
+  background-color: #f8fafc;
+  background-image: radial-gradient(#cbd5e1 1.25px, transparent 1.25px);
+  background-size: 18px 18px;
+}
+
+:focus-visible {
+  outline: 3px solid #4f6b4e;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
