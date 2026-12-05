@@ -622,10 +622,11 @@ A license should be added to the repository to define how the project may be use
 
 ---
 
-\<p align="center">
-&#x20; \<strong>HerShield — From Awareness to Action. From Reaction to Prevention.\</strong>
-\</p>
+<p align="center">
+  <strong>HerShield — From Awareness to Action. From Prevention to Protection.</strong>
+</p>
 
-\<p align="center">
-&#x20; Building safer futures through technology, education, and collective responsibility. 🛡️
-\</p>
+<p align="center">
+  Empowering safer communities through technology, education, digital
+  awareness, and collective action against Gender-Based Violence (GBV). 🛡️
+</p>
