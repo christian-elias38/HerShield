@@ -132,7 +132,22 @@ export default function LandingPage() {
       <section className="border-b border-[#e8dfd5] bg-[#f8f3ec] px-4 py-20 sm:px-6">
         <div className="mx-auto max-w-7xl space-y-12">
           <div className="grid items-center gap-10 lg:grid-cols-12">
-            <ScrollReveal variant="left" className="lg:col-span-7">
+            <ScrollReveal variant="left" delay={120} className="lg:col-span-5">
+              <div className="overflow-hidden rounded-3xl border border-[#e6dcd2] bg-[#241c18] shadow-xl">
+                <img
+                  src="/images/community-hands.jpg"
+                  alt="Protective hands holding a connected global community"
+                  className="h-80 w-full object-cover sm:h-96"
+                />
+                <div className="bg-gradient-to-r from-[#2d1124] to-[#4d1c3c] p-5 text-center text-cream">
+                  <p className="font-serif text-base italic leading-relaxed">
+                    &ldquo;{t.landing.quote}&rdquo;
+                  </p>
+                </div>
+              </div>
+            </ScrollReveal>
+
+            <ScrollReveal variant="right" className="lg:col-span-7">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-sage-deep">
                 {t.tagline}
               </p>
@@ -169,21 +184,6 @@ export default function LandingPage() {
                 >
                   <span>{t.nav.resources}</span>
                 </Link>
-              </div>
-            </ScrollReveal>
-
-            <ScrollReveal variant="right" delay={120} className="lg:col-span-5">
-              <div className="overflow-hidden rounded-3xl border border-[#e6dcd2] bg-[#241c18] shadow-xl">
-                <img
-                  src="/images/community-hands.jpg"
-                  alt="Protective hands holding a connected global community"
-                  className="h-80 w-full object-cover sm:h-96"
-                />
-                <div className="bg-gradient-to-r from-[#2d1124] to-[#4d1c3c] p-5 text-center text-cream">
-                  <p className="font-serif text-base italic leading-relaxed">
-                    &ldquo;{t.landing.quote}&rdquo;
-                  </p>
-                </div>
               </div>
             </ScrollReveal>
           </div>
