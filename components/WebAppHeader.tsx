@@ -122,7 +122,7 @@ export default function WebAppHeader() {
               type="button"
               onClick={() => setOpenMenu(openMenu === "play" ? null : "play")}
               className={`inline-flex items-center gap-1 rounded-full px-4 py-1.5 text-sm font-medium transition ${
-                isActive("/missions") || isActive("/game")
+                isActive("/missions") || isActive("/game") || isActive("/choose-respect")
                   ? "bg-plum text-cream"
                   : "text-plum-deep hover:bg-white/80"
               }`}
@@ -133,6 +133,9 @@ export default function WebAppHeader() {
             {openMenu === "play" && (
               <div className="absolute left-0 top-full w-56 pt-1.5">
                 <div className="rounded-2xl border border-[#e6dcd2] bg-white p-2 shadow-xl">
+                  <Link href="/choose-respect" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm font-semibold text-plum hover:bg-cream">
+                    Choose Respect (Board Game)
+                  </Link>
                   <Link href="/missions" onClick={() => setOpenMenu(null)} className="block rounded-xl px-3 py-2 text-sm text-plum-deep hover:bg-cream">
                     {t.nav.allMissions}
                   </Link>
@@ -293,7 +296,8 @@ export default function WebAppHeader() {
       {mobileOpen && (
         <div className="border-t border-[#e8dfd5] bg-white px-4 py-4 lg:hidden">
           <div className="grid gap-1.5 text-sm font-medium">
-            <Link href="/" onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-2 hover:bg-cream">Home</Link>
+            <Link href="/" onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-2 hover:bg-cream">{t.nav.home}</Link>
+            <Link href="/choose-respect" onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-2 font-semibold text-plum hover:bg-cream">Choose Respect</Link>
             <Link href="/missions" onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-2 hover:bg-cream">{t.nav.missions}</Link>
             <Link href="/game" onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-2 hover:bg-cream">{t.nav.game}</Link>
             <Link href="/prevention-cycle" onClick={() => setMobileOpen(false)} className="rounded-xl px-3 py-2 hover:bg-cream">{t.nav.preventionCycle}</Link>

@@ -93,13 +93,42 @@ export async function POST(req: NextRequest) {
         `INSERT INTO learning_events (id, user_id, guest_id, event_type, category, points, metadata_json, created_at)
          VALUES (?, ?, ?, 'safety_checkup', 'digital_safety', 20, ?, ?)`
       ).run(crypto.randomUUID(), userId, guestId, JSON.stringify({ score, maxScore }), now);
-    } else if (body.type === "ally_scenario" || body.type === "city_npc") {
-      const category = String(body.category || "ally");
+    } else if (body.type === "ally_scenario" || body.type === "city_npc" || body.type === "choose_respect") {
+      const category = String(body.category || "choose_respect");
       const points = Math.max(0, Number(body.points || 10));
       db.prepare(
         `INSERT INTO learning_events (id, user_id, guest_id, event_type, category, points, metadata_json, created_at)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
       ).run(crypto.randomUUID(), userId, guestId, body.type, category, points, JSON.stringify(body.metadata || {}), now);
+
+      if (body.type === "choose_respect" && Array.isArray(body.skills)) {
+        const upsertSkill = db.prepare(
+          `INSERT INTO skill_progress (id, owner_key, user_id, guest_id, skill, earned, possible, updated_at)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+           ON CONFLICT(owner_key, skill) DO UPDATE SET
+             earned = skill_progress.earned + excluded.earned,
+             possible = skill_progress.possible + excluded.possible,
+             updated_at = excluded.updated_at`
+        );
+        for (const s of body.skills) {
+          if (s && typeof s.skill === "string") {
+            upsertSkill.run(
+              crypto.randomUUID(),
+              ownerKey,
+              userId,
+              guestId,
+              s.skill,
+              Math.max(0, Number(s.earned || 0)),
+              Math.max(0, Number(s.possible || 0)),
+              now
+            );
+          }
+        }
+        db.prepare(
+          `INSERT OR IGNORE INTO achievements (id, owner_key, user_id, guest_id, badge_key, unlocked_at)
+           VALUES (?, ?, ?, ?, ?, ?)`
+        ).run(crypto.randomUUID(), ownerKey, userId, guestId, `choose_respect:${category}`, now);
+      }
     } else {
       return NextResponse.json({ error: "Unknown progress event type." }, { status: 400 });
     }

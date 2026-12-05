@@ -176,18 +176,18 @@ export default function LandingPage() {
           </div>
 
           <div className="grid gap-4 sm:grid-cols-2 lg:col-span-9 lg:grid-cols-4">
-            {/* Path 1 */}
+            {/* Path 1: Choose Respect */}
             <Link
-              href="/prevention-cycle"
+              href="/choose-respect"
               className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[#e6dcd2] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md"
             >
-              <div className="flex h-32 items-center justify-center bg-gradient-to-br from-[#f3e8ff] to-[#f8f1e7]">
+              <div className="flex h-32 items-center justify-center bg-gradient-to-br from-[#f3e8ff] via-[#f7e2d9] to-[#f8f1e7]">
                 <Sparkles className="h-10 w-10 text-plum" />
               </div>
               <div className="flex items-end justify-between p-4">
                 <div>
-                  <h3 className="font-serif text-lg text-plum-deep">Interactive Learning</h3>
-                  <p className="mt-0.5 text-xs text-[#5e4a56]">Learn through the 4-stage cycle.</p>
+                  <h3 className="font-serif text-lg text-plum-deep">Choose Respect</h3>
+                  <p className="mt-0.5 text-xs text-[#5e4a56]">Interactive path board game.</p>
                 </div>
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#e5dad0] text-xs text-plum group-hover:bg-plum group-hover:text-cream">
                   →
